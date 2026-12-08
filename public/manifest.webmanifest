@@ -1,0 +1,16 @@
+{
+  "name": "ATHAR — أَثَر",
+  "short_name": "أَثَر",
+  "description": "مساحة تحفظ سيرة من نحب، وتجمع الذكريات التي لا تنتهي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6EBDD",
+  "theme_color": "#F6EBDD",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Fonts (self-hosted, optimized) ─────────────────────────────────────── */
+@font-face {
+  font-family: "Alexandria";
+  src: url("/fonts/alexandria-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("/fonts/alexandria-800.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibmplex-arabic-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibmplex-arabic-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibmplex-arabic-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Readex Pro";
+  src: url("/fonts/readex-pro-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Readex Pro";
+  src: url("/fonts/readex-pro-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-800.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/cinzel-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  /* Desert palette */
+  --color-gold: #D6A84F;
+  --color-gold-light: #E9C987;
+  --color-dune: #C8A477;
+  --color-ivory: #F6EBDD;
+  --color-ivory-deep: #EFDFC9;
+  --color-brown: #765238;
+  --color-brown-deep: #4A3626;
+  --color-terracotta: #B96F49;
+  --color-nigh: #29251F;
+  --color-night-deep: #1C1915;
+  --color-palm: #354436;
+  --color-palm-deep: #26301F;
+
+  --font-alexandria: "Alexandria", system-ui, sans-serif;
+  --font-readex: "Readex Pro", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Alexandria", sans-serif;
+  --font-tajawal: "Tajawal", "IBM Plex Sans Arabic", sans-serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-manrope: "Manrope", sans-serif;
+
+  --shadow-warm: 0 18px 50px -12px rgba(84, 58, 28, 0.35);
+  --shadow-gold: 0 8px 30px -8px rgba(214, 168, 79, 0.55);
+
+  --radius-story: 1.5rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-arabic);
+  background: var(--color-ivory);
+  color: var(--color-brown-deep);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(214, 168, 79, 0.4);
+  color: #2c2419;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #efe2ce; }
+::-webkit-scrollbar-thumb { background: #c8a477; border-radius: 8px; border: 2px solid #efe2ce; }
+::-webkit-scrollbar-thumb:hover { background: #b98f5f; }
+
+/* ── Texture utilities ────────────────────────────────────────────────────── */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(118, 82, 56, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(118, 82, 56, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 8px 12px;
+}
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Typography helpers ───────────────────────────────────────────────────── */
+.font-display { font-family: var(--font-alexandria); }
+.font-sub { font-family: var(--font-readex); }
+.font-num { font-family: var(--font-tajawal); font-weight: 800; }
+.font-en-title { font-family: var(--font-cinzel); }
+.font-en-body { font-family: var(--font-manrope); }
+
+.arabic-lead { line-height: 2.1; }
+
+/* ── Gold shimmer ─────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.gold-shimmer {
+  background: linear-gradient(100deg, #765238 10%, #d6a84f 35%, #f3d9a0 50%, #d6a84f 65%, #765238 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* ── Entrance / scene animations ─────────────────────────────────────────── */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes drift-sand {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.5; }
+  100% { transform: translate(40vw, -60vh) scale(0.6); opacity: 0; }
+}
+@keyframes palm-sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.8deg); }
+}
+@keyframes sun-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes dune-breathe {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2.5%); }
+}
+@keyframes line-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes paper-reveal {
+  0% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  100% { clip-path: inset(0 0% 0 0); opacity: 1; }
+}
+@keyframes ray-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fade-in 1.1s ease both; }
+.palm-sway { animation: palm-sway 9s ease-in-out infinite; transform-origin: bottom center; }
+
+/* ── Magnetic / pressable ─────────────────────────────────────────────────── */
+.pressable { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease; }
+.pressable:hover { transform: translateY(-2px); }
+.pressable:active { transform: translateY(0) scale(0.98); }
+
+/* ── Storybook card ───────────────────────────────────────────────────────── */
+.story-card {
+  background: linear-gradient(160deg, #fdf6ea 0%, #f8ecd8 55%, #f3e2c6 100%);
+  border: 1px solid rgba(118, 82, 56, 0.18);
+  box-shadow: var(--shadow-warm);
+  border-radius: var(--radius-story);
+}
+
+/* ═══ UIverse-derived components (re-skinned) ═══════════════════════════════ */
+/* Switch — credit: from Uiverse.io by r7chardgh (MIT) */
+.u-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.u-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.u-switch .track {
+  width: 74px; height: 38px; border-radius: 999px;
+  background: #e9dcc6;
+  border: 2px solid #8a6a4a;
+  box-shadow: inset 0 3px 6px rgba(70, 45, 20, 0.25), 0 2px 0 rgba(255, 255, 255, 0.7);
+  transition: background 0.35s ease, transform 0.35s ease;
+  display: flex; align-items: center; padding: 3px;
+}
+.u-switch .knob {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8ec, #d9b87c 70%, #b8863f);
+  border: 2px solid #6d4a2b;
+  box-shadow: 0 3px 5px rgba(60, 35, 10, 0.45), inset 0 -2px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateX(0);
+}
+.u-switch input:checked + .track { background: #d6a84f; transform: scale(1.02); }
+.u-switch input:checked + .track .knob { transform: translateX(34px); background: radial-gradient(circle at 35% 30%, #fffdf5, #f5e0ae 60%, #d8b96a); }
+.u-switch input:focus-visible + .track { outline: 2px solid #765238; outline-offset: 3px; }
+
+/* Input — credit: from Uiverse.io by 0xnihilism (MIT) */
+.u-input {
+  width: 100%;
+  background: #fdf8ef;
+  border: 2px solid #8a6a4a;
+  border-radius: 14px;
+  padding: 13px 16px;
+  color: #4a3626;
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 3px 0 rgba(118, 82, 56, 0.18);
+  outline: none;
+}
+.u-input::placeholder { color: #a68a68; }
+.u-input:focus {
+  border-color: #2c2416;
+  background: #fffaf1;
+  box-shadow: 0 0 0 4px rgba(214, 168, 79, 0.35), 0 6px 18px -6px rgba(118, 82, 56, 0.35);
+  transform: translateY(-1px);
+}
+.u-input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Social tooltip — credit: from Uiverse.io by akshat-patel28 & EcheverriaJesus (MIT) */
+.u-tip { position: relative; display: inline-flex; }
+.u-tip .tip-bubble {
+  position: absolute; bottom: calc(100% + 10px); left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #2c2416; color: #f6ebd8;
+  font-size: 12px; font-weight: 600;
+  padding: 6px 12px; border-radius: 10px;
+  white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 8px 20px rgba(28, 22, 14, 0.35);
+  z-index: 40;
+}
+.u-tip .tip-bubble::after {
+  content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: #2c2416;
+}
+.u-tip:hover .tip-bubble, .u-tip:focus-within .tip-bubble { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Checkbox — credit: from Uiverse.io by 00Kubi (MIT), green neon → desert gold */
+.u-check { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.u-check input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.u-check .box {
+  width: 26px; height: 26px; border-radius: 8px;
+  border: 2px solid #765238;
+  background: #fdf8ef;
+  display: grid; place-items: center;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.u-check svg { width: 16px; height: 16px; stroke: #2c2416; stroke-width: 3; fill: none;
+  stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset 0.35s ease 0.05s; }
+.u-check input:checked ~ .box { border-color: #d6a84f; box-shadow: 0 0 0 3px rgba(214,168,79,0.3), 0 0 18px rgba(214,168,79,0.45); }
+.u-check input:checked ~ .box svg { stroke-dashoffset: 0; }
+.u-check input:focus-visible ~ .box { outline: 2px solid #2c2416; outline-offset: 3px; }
+@keyframes check-burst {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.u-check .burst { position: absolute; inset: 0; border-radius: 8px; border: 2px solid #d6a84f; pointer-events: none; opacity: 0; }
+.u-check input:checked ~ .burst { animation: check-burst 0.55s ease-out; }
+
+/* Loader — credit: from Uiverse.io by anand_4957 (MIT) */
+.u-loader { position: relative; display: inline-block; width: 46px; height: 44px; }
+.u-loader .camel {
+  position: absolute; inset: 0;
+  animation: camel-walk 0.5s ease-in-out infinite alternate;
+}
+@keyframes camel-walk {
+  0% { transform: translateY(0) rotate(-1deg); }
+  100% { transform: translateY(-4px) rotate(1.5deg); }
+}
+.u-loader .speed {
+  position: absolute; right: 0; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #d6a84f);
+  animation: speed-line 0.5s linear infinite;
+}
+.u-loader .speed:nth-child(2) { top: 12px; width: 26px; animation-delay: 0s; }
+.u-loader .speed:nth-child(3) { top: 22px; width: 36px; animation-delay: 0.12s; }
+.u-loader .speed:nth-child(4) { top: 32px; width: 22px; animation-delay: 0.24s; }
+@keyframes speed-line {
+  0% { transform: translateX(6px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateX(-12px); opacity: 0; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
