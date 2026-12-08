@@ -57,15 +57,17 @@ function q(gender: Gender, male: string, female: string): string {
 
 const STORAGE_KEY = "athar-wizard-v1";
 
-function loadDraft(): Partial<WizardData> | null {
+function loadDraft(): { data: Partial<WizardData>; step: number } | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Partial<WizardData>) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<WizardData> & { step?: number };
+    return { data: parsed, step: parsed.step ?? 1 };
   } catch { return null; }
 }
-function saveDraft(d: WizardData) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...d, step: undefined })); } catch {}
+function saveDraft(d: WizardData, step: number) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...d, step })); } catch {}
 }
 
 export default function CreatePage() {
@@ -96,16 +98,16 @@ export default function CreatePage() {
   useEffect(() => {
     const saved = loadDraft();
     if (saved) {
-      setData((d) => ({ ...d, ...saved, draftId: saved.draftId ?? null }));
-      setStep(1 + 1); // stored fresh on each load; restore position if present
+      setData((d) => ({ ...d, ...saved.data, draftId: saved.data.draftId ?? null }));
+      setStep(Math.min(9, Math.max(1, saved.step)));
     }
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
-    saveDraft(data);
-  }, [data, mounted]);
+    saveDraft(data, step);
+  }, [data, step, mounted]);
 
   const set = <K extends keyof WizardData>(k: K, v: WizardData[K]) => setData((d) => ({ ...d, [k]: v }));
 
